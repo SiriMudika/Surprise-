@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Will You? 💘</title>
+<style>
+body {
+  margin:0;
+  height:100vh;
+  background: linear-gradient(45deg,#ff4d6d,#ff8fab,#ffc2d1);
+  overflow:hidden;
+  font-family:'Comic Sans MS', cursive;
+  text-align:center;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  color:white;
+}
+
+h1 {
+  font-size:45px;
+  animation: wiggle 1s infinite alternate;
+}
+
+@keyframes wiggle {
+  from { transform: rotate(-3deg); }
+  to { transform: rotate(3deg); }
+}
+
+button {
+  padding:15px 40px;
+  font-size:18px;
+  border:none;
+  border-radius:30px;
+  margin:20px;
+  cursor:pointer;
+}
+
+#yes {
+  background:white;
+  color:#ff4d6d;
+}
+
+#obviously {
+  background:#ff1e56;
+  color:white;
+}
+
+#no {
+  position:absolute;
+  background:black;
+  color:white;
+}
+.heart {
+  position:absolute;
+  font-size:25px;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(100vh); opacity:1; }
+  100% { transform: translateY(-10vh); opacity:0; }
+}
+</style>
+</head>
+<body>
+
+<h1>Sachin…<br>Will you be my Valentine? 💘</h1>
+
+<button id="yes" onclick="next()">Yes 💘</button>
+<button id="obviously" onclick="next()">Obviously Yes 😌</button>
+<button id="no">No</button>
+
+<script>
+function next(){
+  window.location.href="photos.html";
+}
+
+let noBtn=document.getElementById("no");
+
+noBtn.addEventListener("mouseover",()=>{
+  noBtn.style.top=Math.random()*80+"vh";
+  noBtn.style.left=Math.random()*80+"vw";
+});
+
+setInterval(()=>{
+  let heart=document.createElement("div");
+  heart.className="heart";
+  heart.innerHTML="💖";
+  heart.style.left=Math.random()*100+"vw";
+  document.body.appendChild(heart);
+  setTimeout(()=>{heart.remove();},6000);
+},200);
+</script>
+
+</body>
+</html>

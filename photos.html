@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Sachin Memory Vault 💘</title>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<style>
+body{
+  margin:0;
+  background: linear-gradient(45deg,#ff4d6d,#ff8fab,#ffc2d1);
+  font-family:'Comic Sans MS', cursive;
+  color:white;
+  text-align:center;
+  overflow:hidden;
+  transition:0.2s;
+}
+
+h1{
+  margin-top:20px;
+}
+
+.container{
+  display:grid;
+  grid-template-columns:repeat(2, 180px);
+  gap:20px;
+  justify-content:center;
+  margin-top:20px;
+}
+
+.photo-box{
+  position:relative;
+  width:180px;
+  height:180px;
+  border-radius:20px;
+  overflow:hidden;
+}
+
+.photo-box img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:20px;
+  transition: transform 0.5s ease;
+}
+
+.cover{
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:#ff1e56;
+  border-radius:20px;
+  transition: transform 0.5s ease, opacity 0.5s ease;
+  z-index:2;
+}
+
+.question-box{
+  margin-top:25px;
+}
+
+.option{
+  display:block;
+  margin:10px auto;
+  padding:10px 20px;
+  border:none;
+  border-radius:30px;
+  cursor:pointer;
+  font-size:15px;
+  background:white;
+  color:#ff4d6d;
+  transition:0.2s;
+}
+
+.option:hover{
+  transform:scale(1.05);
+}
+
+.selected{
+  background:#ff1e56;
+  color:white;
+}
+
+.wrong{
+  animation:shake 0.3s;
+}
+
+@keyframes shake{
+  0%{transform:translateX(0);}
+  25%{transform:translateX(-10px);}
+  50%{transform:translateX(10px);}
+  75%{transform:translateX(-10px);}
+  100%{transform:translateX(0);}
+}
+
+.heart-burst{
+  position:absolute;
+  font-size:25px;
+  animation:burst 1s ease-out forwards;
+}
+
+@keyframes burst{
+  0%{opacity:1; transform:scale(1);}
+  100%{opacity:0; transform:scale(2) translateY(-50px);}
+}
+</style>
+</head>
+<body>
+
+<h1>Sachin… unlock our memories 💘</h1>
+
+<div class="container">
+  <div class="photo-box">
+    <img src="photo1.png">
+    <div class="cover" id="cover1"></div>
+  </div>
+  <div class="photo-box">
+    <img src="photo2.png">
+    <div class="cover" id="cover2"></div>
+  </div>
+  <div class="photo-box">
+    <img src="photo3.png">
+    <div class="cover" id="cover3"></div>
+  </div>
+  <div class="photo-box">
+    <img src="photo4.png">
+    <div class="cover" id="cover4"></div>
+  </div>
+</div>
+
+<div class="question-box">
+  <h2 id="question"></h2>
+  <div id="options"></div>
+</div>
+
+<audio id="unlockSound" src="https://www.soundjay.com/buttons/sounds/button-16.mp3"></audio>
+
+<script>
+let step = 0;
+
+let data = [
+{
+q:"When was our first meet?",
+options:["Jan 18","Jan 19","Feb 19","June 29"],
+correct:3
+},
+{
+q:"What do you like in me?",
+options:["My Looks","LOVE","The way I care","All the above obviously!!"],
+correct:4
+},
+{
+q:"What's your favorite memory of us?",
+options:["Our first long talk ❤️","Our first meet 💕","When we fought and fixed it","Every moment with me 🩷"],
+correct:2
+},
+{
+q:"Be honest… who fell first?",
+options:["You","Me","Both at same time","We still falling"],
+correct:2
+}
+];
+
+function loadQuestion(){
+  if(step>=data.length){
+    confetti({particleCount:200,spread:100});
+    document.querySelector(".question-box").innerHTML="<h2>All unlocked… just like your heart 💘</h2>";
+    return;
+  }
+
+  document.getElementById("question").innerText=data[step].q;
+  let optionsDiv=document.getElementById("options");
+  optionsDiv.innerHTML="";
+
+  data[step].options.forEach((opt,index)=>{
+    let btn=document.createElement("button");
+    btn.innerText=opt;
+    btn.className="option";
+    btn.onclick=()=>checkAnswer(btn,index);
+    optionsDiv.appendChild(btn);
+  });
+}
+
+function checkAnswer(btn,index){
+  let buttons=document.querySelectorAll(".option");
+  buttons.forEach(b=>b.classList.remove("selected"));
+
+  if(index === data[step].correct-1){
+    btn.classList.add("selected");
+    reveal(step);
+    step++;
+    setTimeout(loadQuestion,800);
+  }else{
+    document.body.classList.add("wrong");
+    setTimeout(()=>document.body.classList.remove("wrong"),300);
+  }
+}
+
+function reveal(num){
+  let cover=document.getElementById("cover"+(num+1));
+  cover.style.transform="scale(0)";
+  cover.style.opacity="0";
+  document.getElementById("unlockSound").play();
+  heartBurst();
+}
+
+function heartBurst(){
+  for(let i=0;i<6;i++){
+    let heart=document.createElement("div");
+    heart.innerHTML="💖";
+    heart.className="heart-burst";
+    heart.style.left=Math.random()*window.innerWidth+"px";
+    heart.style.top=Math.random()*window.innerHeight+"px";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),1000);
+  }
+}
+
+// Initialize
+loadQuestion();
+</script>
+
+</body>
+</html>

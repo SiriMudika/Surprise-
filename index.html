@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Happy Birthday Sachin 💘</title>
+<style>
+body {
+  margin:0;
+  height:100vh;
+  background: linear-gradient(45deg,#ff4d6d,#ff8fab,#ffccd5);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  font-family: 'Comic Sans MS', cursive;
+  overflow:hidden;
+  color:white;
+  text-align:center;
+}
+
+h1 {
+  font-size:50px;
+  animation: pop 1s infinite alternate;
+}
+
+@keyframes pop {
+  from { transform: scale(1); }
+  to { transform: scale(1.1); }
+}
+
+button {
+  padding:15px 40px;
+  font-size:20px;
+  border:none;
+  border-radius:40px;
+  background:white;
+  color:#ff4d6d;
+  cursor:pointer;
+  margin-top:30px;
+}
+
+.heart {
+  position:absolute;
+  font-size:20px;
+  animation: float 5s linear infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(100vh); opacity:1; }
+  100% { transform: translateY(-10vh); opacity:0; }
+}
+</style>
+</head>
+<body>
+
+<h1>Happy Birthday Sachin 💘</h1>
+<p>Another year with me. You're welcome.</p>
+
+<button onclick="nextPage()">Tap Here Birthday Boy 🐶</button>
+
+<script>
+function nextPage(){
+  window.location.href="privilege.html";
+}
+
+setInterval(() => {
+  let heart = document.createElement("div");
+  heart.className="heart";
+  heart.innerHTML="💘";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.fontSize=Math.random()*30+20+"px";
+  document.body.appendChild(heart);
+  setTimeout(()=>{heart.remove();},5000);
+},300);
+</script>
+
+</body>
+</html>
